@@ -1,0 +1,20 @@
+{
+  "name": "codex-sticky-notes",
+  "version": "0.1.0",
+  "description": "A local sticky-note overlay prototype for annotating Codex responses.",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/verify.mjs"
+  },
+  "keywords": [
+    "codex",
+    "sticky-notes",
+    "electron",
+    "userscript"
+  ],
+  "devDependencies": {
+    "@electron/asar": "^4.2.0"
+  }
+}

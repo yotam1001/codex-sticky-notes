@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codex Sticky Notes Demo</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f6f3;
+        --surface: #fff;
+        --line: #dedbd2;
+        --text: #1e1e1b;
+        --muted: #706c62;
+        --accent: #d7a915;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Aptos, Calibri, "Helvetica Neue", Arial, sans-serif;
+      }
+
+      .app {
+        display: grid;
+        grid-template-columns: 236px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+
+      aside {
+        border-right: 1px solid var(--line);
+        background: #eeeeea;
+        padding: 14px;
+      }
+
+      .brand {
+        font-weight: 750;
+        margin-bottom: 18px;
+      }
+
+      nav {
+        display: grid;
+        gap: 4px;
+      }
+
+      nav a {
+        padding: 7px 8px;
+        border-radius: 6px;
+        color: #3d3a33;
+        text-decoration: none;
+        font-size: 14px;
+      }
+
+      nav a.active {
+        background: #dfddd4;
+        color: #171713;
+      }
+
+      main {
+        min-width: 0;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+      }
+
+      header.page {
+        height: 50px;
+        display: flex;
+        align-items: center;
+        padding: 0 24px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255,255,255,.58);
+      }
+
+      header.page h1 {
+        margin: 0;
+        font-size: 15px;
+      }
+
+      .thread {
+        max-width: 860px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 32px 24px 120px;
+      }
+
+      .message {
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+
+      .message h2 {
+        font-size: 18px;
+        margin: 0 0 12px;
+      }
+
+      .message p,
+      .message li {
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      code {
+        background: #ece9df;
+        border: 1px solid #ded8c9;
+        border-radius: 5px;
+        padding: 1px 4px;
+      }
+
+      .composer {
+        position: fixed;
+        left: 236px;
+        right: 0;
+        bottom: 0;
+        border-top: 1px solid var(--line);
+        background: rgba(246,246,243,.94);
+        backdrop-filter: blur(8px);
+      }
+
+      .composer-inner {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 14px 24px 16px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        align-items: end;
+      }
+
+      textarea {
+        min-height: 58px;
+        max-height: 180px;
+        resize: vertical;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--text);
+        padding: 10px 12px;
+        font: 14px/1.45 Aptos, Calibri, "Helvetica Neue", Arial, sans-serif;
+      }
+
+      .send {
+        height: 38px;
+        padding: 0 14px;
+        border: 1px solid #24231f;
+        border-radius: 7px;
+        background: #24231f;
+        color: #fff;
+        font-weight: 700;
+      }
+
+      @media (max-width: 780px) {
+        .app {
+          grid-template-columns: 1fr;
+        }
+
+        aside {
+          display: none;
+        }
+
+        .composer {
+          left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside>
+        <div class="brand">Codex</div>
+        <nav>
+          <a href="#">New chat</a>
+          <a href="#">Search</a>
+          <a class="active" href="#">sticky notes</a>
+          <a href="#">review PR 11</a>
+        </nav>
+      </aside>
+      <main>
+        <header class="page">
+          <h1>Sticky notes prototype</h1>
+        </header>
+        <section class="thread">
+          <article class="message">
+            <div class="meta">Codex</div>
+            <h2>Here is the current diagnosis.</h2>
+            <p>
+              The response composer can accept a combined prompt, but follow-up
+              questions are normally asked one at a time. A sticky-note layer can
+              let the user annotate specific spans of an answer, then package all
+              notes into one structured follow-up.
+            </p>
+            <p>
+              The safest implementation path is a client-side overlay. It watches
+              text selection, offers an <code>Add note</code> affordance, persists
+              notes in local storage, and writes the final bundled prompt into the
+              composer automatically when the user sends a follow-up prompt.
+            </p>
+            <ul>
+              <li>Selected response text is quoted under each note.</li>
+              <li>Notes remain editable until the user sends or clears them.</li>
+              <li>The composer is detected by visible text inputs or contenteditable fields.</li>
+            </ul>
+          </article>
+          <article class="message">
+            <div class="meta">User</div>
+            <p>
+              Select a sentence above, press Add note, save a question, type a
+              normal follow-up below, then press Send. The sticky notes will be
+              added to the prompt automatically.
+            </p>
+          </article>
+        </section>
+        <div class="composer">
+          <div class="composer-inner">
+            <textarea placeholder="Ask for follow-up changes"></textarea>
+            <button class="send" type="button">Send</button>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="./codex-sticky-notes.js"></script>
+  </body>
+</html>
